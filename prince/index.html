@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Welcome | Group 5 Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    background: #000;
+    color:#fff;
+    text-align:center;
+    overflow: hidden;
+  }
+
+  /* Animated Background Glow */
+  body::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at 30% 30%, #00f0ff, transparent 25%),
+                radial-gradient(circle at 70% 70%, #ff00ff, transparent 25%);
+    background-size: cover;
+    animation: moveBG 20s linear infinite;
+    z-index: -1;
+  }
+
+  @keyframes moveBG {
+    0% { transform: rotate(0deg) translate(0,0); }
+    50% { transform: rotate(180deg) translate(50px,50px); }
+    100% { transform: rotate(360deg) translate(0,0); }
+  }
+
+  /* Logo with Neon Glow & Floating */
+  .logo img {
+    width: 200px;
+    max-width: 80%;
+    margin-bottom: 20px;
+    filter: drop-shadow(0 0 10px #00f0ff)
+            drop-shadow(0 0 20px #00f0ff)
+            drop-shadow(0 0 30px #00f0ff);
+    transition: transform 0.3s ease, filter 0.3s ease;
+    animation: float 3s ease-in-out infinite;
+  }
+
+  .logo img:hover {
+    transform: scale(1.1);
+    filter: drop-shadow(0 0 15px #00f0ff)
+            drop-shadow(0 0 30px #00f0ff)
+            drop-shadow(0 0 45px #00f0ff);
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+  }
+
+  /* Neon Subtitle with Flicker Effect */
+  .subtitle {
+    font-size: 1.4em;
+    margin-bottom: 40px;
+    color: #0ff;
+    text-shadow: 0 0 5px #0ff, 0 0 10px #0ff, 0 0 20px #0ff;
+    letter-spacing: 2px;
+    animation: flicker 2s infinite;
+  }
+
+  @keyframes flicker {
+    0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% { opacity: 1; }
+    20%, 22%, 24%, 55% { opacity: 0.6; }
+  }
+
+  /* Neon Button with Glow Pulse */
+  .enter-btn {
+    padding: 14px 36px;
+    font-size: 1.2em;
+    font-weight: 700;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(45deg, #00f0ff, #ff00ff);
+    color: #000;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 10px #00f0ff, 0 0 20px #ff00ff, 0 0 30px #00f0ff;
+    animation: pulse 2s infinite;
+  }
+
+  .enter-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 20px #00f0ff, 0 0 40px #ff00ff, 0 0 60px #00f0ff;
+  }
+
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 10px #00f0ff, 0 0 20px #ff00ff, 0 0 30px #00f0ff; }
+    50% { box-shadow: 0 0 20px #00f0ff, 0 0 40px #ff00ff, 0 0 60px #00f0ff; }
+  }
+
+  /* Responsive */
+  @media (max-width: 500px) {
+    .subtitle { font-size: 1em; }
+    .enter-btn { padding: 12px 28px; font-size: 1em; }
+    .logo img { width: 150px; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Logo Image -->
+  <div class="logo">
+    <img src="https://i.imgur.com/40RODfP.png" alt="Group 5 Logo">
+  </div>
+
+  <!-- Neon Subtitle -->
+  <p class="subtitle">GROUP 5</p>
+
+  <!-- Neon Button -->
+  <button class="enter-btn" id="enterBtn">Enter Our World</button>
+
+  <script>
+    const enterBtn = document.getElementById('enterBtn');
+    enterBtn.addEventListener('click', () => {
+      window.location.href = "portfolio.html"; // Make sure portfolio.html is in the same folder
+    });
+  </script>
+
+</body>
+</html>
